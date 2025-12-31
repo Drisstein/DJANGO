@@ -1,0 +1,37 @@
+{% extends 'articles/base.html' %}
+
+{% block title %}{{ article.titre }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2>{{ article.titre }}</h2>
+        <div>
+            <a href="{% url 'articles:modifier_article' article.pk %}" class="btn btn-warning">✏️ Modifier</a>
+            <a href="{% url 'articles:supprimer_article' article.pk %}" class="btn btn-danger">🗑️ Supprimer</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="mb-3">
+            <strong>Auteur:</strong> {{ article.auteur }}<br>
+            <strong>Date de création:</strong> {{ article.date_creation|date:"d/m/Y à H:i" }}<br>
+            <strong>Dernière modification:</strong> {{ article.date_modification|date:"d/m/Y à H:i" }}<br>
+            <strong>Statut:</strong> 
+            {% if article.publie %}
+                <span class="badge bg-success">Publié</span>
+            {% else %}
+                <span class="badge bg-secondary">Brouillon</span>
+            {% endif %}
+        </div>
+        <hr>
+        <div class="mt-4">
+            <h5>Contenu:</h5>
+            <p style="white-space: pre-wrap;">{{ article.contenu }}</p>
+        </div>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'articles:liste_articles' %}" class="btn btn-secondary">← Retour à la liste</a>
+    </div>
+</div>
+{% endblock %}
+

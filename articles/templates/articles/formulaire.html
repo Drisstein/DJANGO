@@ -1,0 +1,66 @@
+{% extends 'articles/base.html' %}
+
+{% block title %}{{ titre_page }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ titre_page }}</h2>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.titre.id_for_label }}" class="form-label">
+                            {{ form.titre.label }}
+                        </label>
+                        {{ form.titre }}
+                        {% if form.titre.errors %}
+                            <div class="text-danger">{{ form.titre.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.auteur.id_for_label }}" class="form-label">
+                            {{ form.auteur.label }}
+                        </label>
+                        {{ form.auteur }}
+                        {% if form.auteur.errors %}
+                            <div class="text-danger">{{ form.auteur.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.contenu.id_for_label }}" class="form-label">
+                            {{ form.contenu.label }}
+                        </label>
+                        {{ form.contenu }}
+                        {% if form.contenu.errors %}
+                            <div class="text-danger">{{ form.contenu.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        {{ form.publie }}
+                        <label for="{{ form.publie.id_for_label }}" class="form-check-label">
+                            {{ form.publie.label }}
+                        </label>
+                        {% if form.publie.errors %}
+                            <div class="text-danger">{{ form.publie.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'articles:liste_articles' %}" class="btn btn-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

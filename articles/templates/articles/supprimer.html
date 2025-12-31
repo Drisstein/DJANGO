@@ -1,0 +1,37 @@
+{% extends 'articles/base.html' %}
+
+{% block title %}Supprimer l'article{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h2>⚠️ Supprimer l'article</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">Êtes-vous sûr de vouloir supprimer cet article ?</p>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article.titre }}</h5>
+                        <p class="card-text">
+                            <small class="text-muted">Par {{ article.auteur }} - {{ article.date_creation|date:"d/m/Y" }}</small>
+                        </p>
+                        <p class="card-text">{{ article.contenu|truncatewords:30 }}</p>
+                    </div>
+                </div>
+                <p class="text-danger"><strong>Cette action est irréversible !</strong></p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'articles:detail_article' article.pk %}" class="btn btn-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
